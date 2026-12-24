@@ -39,7 +39,7 @@ function initTree() {
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
-  const lookAt = new THREE.Vector3(0, 3.0, 0);
+  const lookAt = new THREE.Vector3(0, 2.95, 0);
 
   /* --- Licht --- */
   scene.add(new THREE.HemisphereLight(0x9ec4d3, 0x0c1d2a, 1.1));
@@ -288,8 +288,8 @@ function initTree() {
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     // Kamera so weit zurück, dass der Baum samt Geschenken ins Bild passt
-    const fitH = 8.3 / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)));
-    const fitW = 7.2 / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.aspect);
+    const fitH = 7.7 / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)));
+    const fitW = 6.9 / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.aspect);
     const dist = Math.max(fitH, fitW);
     camera.position.set(0, 3.4, dist);
     camera.lookAt(lookAt);
@@ -534,7 +534,6 @@ const confetti = (() => {
 
 function initGifts() {
   const gifts = document.querySelectorAll('.gift');
-  const lede = document.getElementById('lede');
   const opened = new Set();
   const palettes = {
     theater: ['#f0b94d', '#b8243c', '#f2f5f3', '#ffd99a'],
@@ -562,12 +561,6 @@ function initGifts() {
     dlg.querySelector('[data-close]').addEventListener('click', () => closeDialog(dlg));
     dlg.addEventListener('cancel', (e) => { e.preventDefault(); closeDialog(dlg); });
     dlg.addEventListener('click', (e) => { if (e.target === dlg) closeDialog(dlg); });
-    dlg.addEventListener('close', () => {
-      if (opened.size === 2) {
-        lede.textContent = 'Alles ausgepackt. Frohe Weihnachten und ganz viel Freude damit!';
-        lede.classList.add('is-done');
-      }
-    });
   });
 
   gifts.forEach((btn) => {

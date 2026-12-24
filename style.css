@@ -116,9 +116,7 @@ body {
   max-width: 44ch;
   color: var(--frost);
   text-wrap: balance;
-  transition: color 0.6s ease;
 }
-.lede.is-done { color: var(--candle); }
 
 /* ---------- Szene ---------- */
 
@@ -128,7 +126,7 @@ body {
   z-index: 3;
   flex: 1;
   display: grid;
-  grid-template-columns: 1fr minmax(300px, 1.5fr) 1fr;
+  grid-template-columns: 1fr minmax(300px, 1.8fr) 1fr;
   align-items: end;
   gap: 0 1rem;
   width: min(1320px, 100%);
@@ -142,7 +140,9 @@ body {
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  min-height: min(62vh, 640px);
+  /* reicht etwas in den leeren Raum unter dem Text hinein */
+  margin-top: -2rem;
+  min-height: calc(min(62vh, 640px) + 2rem);
 }
 
 .tree {
@@ -163,9 +163,9 @@ body {
   width: 100% !important;
   height: 100% !important;
   /* weicher Rand, damit der Schneeboden ohne Kante ausläuft */
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 7%, #000 82%, transparent 100%), linear-gradient(to right, transparent 0, #000 14%, #000 86%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 6%, #000 90%, transparent 100%), linear-gradient(to right, transparent 0, #000 14%, #000 86%, transparent 100%);
   -webkit-mask-composite: source-in;
-          mask-image: linear-gradient(to bottom, transparent 0, #000 7%, #000 82%, transparent 100%), linear-gradient(to right, transparent 0, #000 14%, #000 86%, transparent 100%);
+          mask-image: linear-gradient(to bottom, transparent 0, #000 6%, #000 90%, transparent 100%), linear-gradient(to right, transparent 0, #000 14%, #000 86%, transparent 100%);
           mask-composite: intersect;
 }
 
@@ -706,7 +706,7 @@ body {
     gap: 0 0.5rem;
     padding: 0 0.75rem 2rem;
   }
-  .tree-wrap { grid-area: tree; min-height: 46vh; }
+  .tree-wrap { grid-area: tree; margin-top: 0.5rem; min-height: 50vh; }
   .tree { min-height: 300px; }
   .gift-slot--left { grid-area: left; justify-self: center; }
   .gift-slot--right { grid-area: right; justify-self: center; }
