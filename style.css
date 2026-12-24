@@ -149,12 +149,16 @@ body {
   position: relative;
   flex: 1;
   min-height: 360px;
+  overflow: hidden;
   cursor: grab;
   touch-action: pan-y;
   outline: none;
 }
 .tree:active { cursor: grabbing; }
 .tree canvas {
+  /* absolut, damit die Canvas-Größe die Box nicht mitwachsen lässt */
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100% !important;
   height: 100% !important;
@@ -412,43 +416,6 @@ body {
 .peek--theater { background: var(--velvet); color: var(--candle); border: 2px solid var(--candle); }
 .peek--kraftklub { background: #000; color: var(--snow); font-family: var(--sans); letter-spacing: -0.04em; border: 2px solid var(--snow); }
 
-/* Anhänger */
-.tag {
-  position: absolute;
-  z-index: 2;
-  bottom: calc(var(--s) * 0.26);
-  max-width: calc(var(--s) * 1.05);
-  padding: 0.35rem 0.7rem 0.4rem 1.1rem;
-  font-family: var(--serif);
-  font-style: italic;
-  font-size: clamp(0.78rem, 0.95vw, 0.95rem);
-  line-height: 1.2;
-  color: var(--night);
-  background: var(--snow);
-  border-radius: 4px 10px 10px 4px;
-  clip-path: polygon(12px 0, 100% 0, 100% 100%, 12px 100%, 0 50%);
-  box-shadow: 0 6px 16px rgba(7, 19, 28, 0.3);
-  transform-origin: 0 50%;
-  transition: transform 0.5s cubic-bezier(.3, 1.6, .5, 1), opacity 0.4s ease;
-  pointer-events: none;
-}
-.tag::before {
-  content: "";
-  position: absolute;
-  left: 6px;
-  top: 50%;
-  width: 5px;
-  height: 5px;
-  margin-top: -2.5px;
-  border-radius: 50%;
-  background: var(--night);
-  opacity: 0.55;
-}
-.gift--berry .tag { left: 2%; transform: rotate(-6deg); }
-.gift--fir   .tag { right: 2%; transform: rotate(5deg); }
-.gift:hover .tag { transform: rotate(3deg); }
-.gift.is-open .tag { opacity: 0; transform: translateY(18px) rotate(-12deg); }
-
 /* Farbwelten der beiden Geschenke */
 .gift--berry {
   --wrap: var(--berry);
@@ -581,20 +548,6 @@ body {
   font-size: 1.5rem;
   font-weight: 500;
 }
-.voucher-note {
-  margin: 1.1rem auto 0;
-  max-width: 30ch;
-  font-family: var(--sans);
-  line-height: 1.55;
-  color: rgba(242, 245, 243, 0.85);
-}
-.voucher-for {
-  margin: 1.4rem 0 0;
-  padding-top: 1rem;
-  border-top: 1px solid rgba(240, 185, 77, 0.35);
-  font-style: italic;
-  color: var(--candle);
-}
 
 .stage { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
 .valance {
@@ -698,13 +651,6 @@ body {
   letter-spacing: -0.055em;
   color: var(--snow);
 }
-.ticket-sub {
-  margin: 0.5rem 0 0;
-  font-family: var(--serif);
-  font-style: italic;
-  font-size: 1.3rem;
-  color: var(--frost);
-}
 .ticket-facts {
   display: flex;
   flex-wrap: wrap;
@@ -740,11 +686,6 @@ body {
   color: var(--snow);
 }
 
-.ticket-note {
-  margin: 1rem auto 0;
-  max-width: 40ch;
-  color: var(--frost);
-}
 
 .reveal--kraftklub[open] .ticket { animation: rock 2.4s ease-in-out 0.8s infinite; }
 @keyframes rock {
@@ -770,7 +711,6 @@ body {
   .gift-slot--left { grid-area: left; justify-self: center; }
   .gift-slot--right { grid-area: right; justify-self: center; }
   .tree-hint { color: var(--frost); }
-  .tag { font-size: 0.75rem; }
 }
 
 @media (max-width: 560px) {

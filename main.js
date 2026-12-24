@@ -278,10 +278,13 @@ function initTree() {
   });
 
   /* --- Größe & Kamera --- */
+  let lastW = 0, lastH = 0;
   const resize = () => {
     const w = host.clientWidth;
     const h = host.clientHeight;
-    if (!w || !h) return;
+    if (!w || !h || (w === lastW && h === lastH)) return;
+    lastW = w;
+    lastH = h;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     // Kamera so weit zurück, dass der Baum samt Geschenken ins Bild passt
